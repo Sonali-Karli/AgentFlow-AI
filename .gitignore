@@ -1,24 +1,17 @@
 
-# Environment
-.env
-.env.*
-!.env.example
-
-# Virtual environment
-.venv/
-venv/
-env/
-
 # Python cache
 __pycache__/
 *.py[cod]
-.pytest_cache/
 
-# IDE
+# Virtual environments
+.venv/
+venv/
+
+# Environment secrets
+.env
+
+# IDE settings
 .vscode/
 
 # Streamlit secrets
 .streamlit/secrets.toml
-
-# Logs
-*.log
