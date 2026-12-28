@@ -1,0 +1,40 @@
+AgentFlow AI — Internal Briefing: Retrieval-Augmented Generation (RAG)
+
+Section 1: Overview
+Retrieval-Augmented Generation (RAG) is a technique that combines a
+language model with an external knowledge source. Instead of relying only
+on what the model learned during training, RAG retrieves relevant text
+from a document collection at query time and feeds it to the model as
+context before generating an answer.
+
+Section 2: Why RAG Matters
+Language models can be confidently wrong when a question requires facts
+outside their training data or specific to a private document. RAG
+reduces this problem by grounding responses in retrieved source text,
+which also allows the system to cite where an answer came from.
+
+Section 3: Key Findings From Our Pilot
+In our internal pilot, teams that used a RAG-based assistant to answer
+questions about internal policy documents reported a 40% reduction in
+time spent searching manually. The main failure mode observed was poor
+chunking of source documents, which produced retrieval results that were
+too short to contain a full answer. Increasing chunk size from roughly
+400 to 900 characters, with a small overlap between chunks, improved
+answer completeness significantly.
+
+Section 4: Recommended Architecture
+A typical RAG pipeline consists of: document ingestion, text cleaning,
+chunking, embedding generation, storage in a vector index, similarity
+search at query time, and finally passing the top-matching chunks to the
+language model alongside the user's question.
+
+Section 5: Limitations
+RAG is not a substitute for fine-tuning when the desired behavior is
+about style or reasoning patterns rather than facts. It also depends
+heavily on retrieval quality — if the wrong chunks are retrieved, the
+generated answer will be grounded in irrelevant text.
+
+Section 6: Conclusion
+RAG remains one of the most practical ways to keep an AI assistant's
+answers current and traceable to a source, especially for
+document-heavy, fast-changing, or private knowledge bases.
